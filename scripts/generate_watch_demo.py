@@ -142,12 +142,11 @@ def main() -> None:
     print(f"  {WATCH['inventory_file']}: {len(inventory):,} rows")
     print(f"  {WATCH['sales_file']}: {len(sales):,} rows")
 
-    print("\nComputing analytics snapshot...")
+    print("\nComputing analytics snapshot (watch_analytics_snapshot.json only)...")
     snapshot = compute_analytics_snapshot(products, inventory, sales)
     SNAPSHOT_PATH.write_text(json.dumps(snapshot, indent=2, default=str), encoding="utf-8")
-    sync_landing_config(snapshot)
-    update_chart_fallbacks(snapshot)
     print(f"\nDone -> {OUT}")
+    print("Note: marketing landing preview stays on atlas_analytics_snapshot.json — do not sync_landing_config here.")
 
 
 if __name__ == "__main__":
